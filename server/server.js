@@ -29,4 +29,8 @@ app.listen(5173, () => {
 
 All of these steps should open up the server on your browser, if you get
 any errors make sure you have everything installed properly first, then
-try running it again. If you keep running into any issues just message me*/
+try running it again. If you keep running into any issues just message me
+
+note: github doesen't seem to move over directories either, make sure you have npm 
+installed in your cmd
+*/
