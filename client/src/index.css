@@ -1,8 +1,8 @@
 :root {
-  --text: #6b6375;
+  --text: #000000;
   --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
+  --bg: #8ea06f;
+  --border: #000000;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -29,7 +29,37 @@
     font-size: 16px;
   }
 }
+.chatbox {
+  display: flex;
+  flex-direction: column;
+  background-color: #c3b78c;
+  background-image: url(./assets/japanese_scroll_tex.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 0px;
+}
+.message-container {
+  flex: 1;                /* takes all the space above the input bar */
+  overflow-y: auto;       /* scrolls inside itself instead of growing the page */
+  min-height: 0;          /* needed so flex lets it shrink and scroll */
+}
 
+.input-container {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;      /* gap between messages and the bar */
+}
+
+.input-box {
+  flex: 1;                /* input stretches, button stays its size */
+}
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
@@ -51,6 +81,11 @@
 }
 
 body {
+  background-image: url(./assets/japanese\ background.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   margin: 0;
 }
 
@@ -109,3 +144,4 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
