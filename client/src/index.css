@@ -38,13 +38,110 @@
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  height: 100vh;
-  max-width: 800px;
-  margin: 0 auto;
+  /* Anees - moved max-width and margin to .scroll below, and changed height from 100vh to 100% */
+  height: 100%;           /* Anees - fills the space between the two rods */
   box-sizing: border-box;
   padding: 20px;
   border-radius: 0px;
+  /* Anees - paper starts rolled up and unrolls from the top down */
+  animation: scroll-unroll 1.6s ease-in-out forwards;
+  /* Anees - keep text dark on the light paper, even when the computer is in dark mode
+     (dark mode below switches --text and --text-h to light grey, which was hard to read) */
+  --text: #000000;
+  --text-h: #08060d;
+  color: var(--text);
+  color-scheme: light; /* Anees - keeps the input box and button light too, to match the paper */
 }
+
+/* ---------- Anees - start of scroll unrolling animation (everything down to the end marker is new) ---------- */
+
+/* Anees - Wrapper that holds the paper and the two rods */
+.scroll {
+  --rod-height: 22px;
+  --unroll-time: 1.6s;
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: calc(var(--rod-height) - 4px) 0; /* Anees - room for the rods */
+  box-sizing: border-box;
+}
+
+/* Anees - The wooden rods at the top and bottom of the scroll */
+.scroll-rod {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  height: var(--rod-height);
+  border-radius: 11px;
+  background: linear-gradient(to bottom, #8a5a2b, #5a3415 55%, #3b210c);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* Anees - Round knobs on each end of the rods */
+.scroll-rod::before,
+.scroll-rod::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 16px;
+  height: calc(var(--rod-height) + 6px);
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #c9a227, #7a5c10);
+}
+.scroll-rod::before { left: -6px; }
+.scroll-rod::after  { right: -6px; }
+
+.scroll-rod-top {
+  top: 0;
+}
+
+/* Anees - The bottom rod starts next to the top rod and rolls down as the paper opens */
+.scroll-rod-bottom {
+  top: 0;
+  animation: scroll-rod-drop var(--unroll-time) ease-in-out forwards;
+}
+
+/* Anees - The chat content fades in once the scroll is open */
+.chatbox > * {
+  opacity: 0;
+  animation: scroll-content-fade 0.6s ease-out forwards;
+  animation-delay: var(--unroll-time);
+}
+
+@keyframes scroll-unroll {
+  from { clip-path: inset(0 0 100% 0); } /* Anees - fully hidden (rolled up) */
+  to   { clip-path: inset(0 0 0 0); }    /* Anees - fully shown */
+}
+
+@keyframes scroll-rod-drop {
+  from { top: 0; }
+  to   { top: calc(100% - var(--rod-height)); }
+}
+
+@keyframes scroll-content-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Anees - Smaller screens: keep the rods inside the screen edges */
+@media (max-width: 840px) {
+  .scroll-rod { left: 6px; right: 6px; }
+}
+
+/* Anees - Respect users who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .chatbox,
+  .chatbox > *,
+  .scroll-rod-bottom {
+    animation: none;
+    opacity: 1;
+  }
+  .scroll-rod-bottom { top: calc(100% - var(--rod-height)); }
+}
+/* ---------- Anees - end of scroll unrolling animation ---------- */
 .message-container {
   flex: 1;                /* takes all the space above the input bar */
   overflow-y: auto;       /* scrolls inside itself instead of growing the page */

@@ -46,6 +46,11 @@ const handleKeyDown = (e) => {
 };
 
   return (
+    // Anees - added a "scroll" wrapper around the chatbox: two wooden rods with the paper (chatbox) between them.
+    // Anees - the unrolling animation lives in index.css (.scroll, .scroll-rod, .chatbox).
+    <div className="scroll">
+      {/* Anees - top wooden rod (decoration only, so screen readers skip it) */}
+      <div className="scroll-rod scroll-rod-top" aria-hidden="true" />
     <div className="chatbox">
       <h1>Miyamoto Musashi chatbot</h1>
       <div className="message-container">
@@ -76,6 +81,10 @@ const handleKeyDown = (e) => {
         <button onClick={sendMessage}>Send
         </button>
       </div>
+    </div>
+      {/* Anees - bottom wooden rod, it rolls down as the scroll opens */}
+      <div className="scroll-rod scroll-rod-bottom" aria-hidden="true" />
+    {/* Anees - end of the scroll wrapper */}
     </div>
   );
 };
