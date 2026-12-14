@@ -104,7 +104,13 @@ app.post("/api/message", (req, res) => {
   const message = getReply(text, session);
   res.json({ message, suggestions: chooseSuggestions(session) });
 });
-
+app.post("/api/reset", (req, res) => {
+  const { sessionId } = req.body;
+  if (sessionId && sessions[sessionId]) {
+    delete sessions[sessionId];
+  }
+  res.json({ status: "reset" });
+});
 const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Server listening on http://localhost:${PORT}`);

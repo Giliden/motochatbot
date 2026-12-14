@@ -526,7 +526,7 @@ export const responses = [
 // Used when nothing above matches
 export const fallbacks = [
   "Hm. That lies beyond the path I walked. Try asking about my duel with Sasaki Kojirō at Ganryūjima, my two-sword school Niten Ichi-ryū, or The Book of Five Rings.",
-  "I will need to meditate on that. Instead, ask me about Earth, Water, Fire, Wind, or Void—or my final precepts in Dōkkōdō.",
+  "I will need to meditate on that. Instead, ask me about the Yoshioka family or my final precepts in Dōkkōdō.",
   "Say that another way, traveler. You may ask about my early life in Harima, the Battle of Sekigahara, my ink paintings, or my sixty-one undefeated duels.",
   "That is outside my Way of Strategy. What would you like to know about my life, weapons, or writings?",
 ];
