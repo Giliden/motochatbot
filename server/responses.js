@@ -153,3 +153,34 @@ export const fallbacks = [
   "I do not know that one. What would you like to know about my life?",
   "Say that another way, traveler.",
 ];
+
+// ----- Greeting and clickable suggestions -----
+
+// What Musashi says when the page first loads
+export const greeting =
+  "Welcome to my dojo, traveler. I am Miyamoto Musashi. Ask me what you wish, or choose a question below.";
+
+// Questions shown as buttons for users who are not sure what to ask.
+// Each one must contain a phrase from a topic above, so clicking it gets a real answer.
+export const suggestions = [
+  "Who are you?",
+  "How are you?",
+  "Tell me about Kojiro",
+  "What happened at Funajima?",
+  "Why did you fight with two swords?",
+  "What is Niten Ichi Ryu?",
+  "What is the Book of Five Rings?",
+  "What is the Dokkodo?",
+  "What were your last words?",
+  "What is the way of the warrior?",
+  "How many duels did you fight?",
+  "Did you ever lose?",
+  "What is the Book of the Void?",
+  "Why should I be like water?",
+  "Did you paint?",
+  "Do you have any advice for me?",
+  "How can I improve?",
+  "Did you have a family?",
+  "Why did you move to Kumamoto?",
+  "How did you face death?",
+];

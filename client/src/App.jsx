@@ -7,26 +7,48 @@ function App() {
   const[isTyping, setIsTyping] = useState(false);
   const sessionId = useRef(crypto.randomUUID());
   const bottomRef = useRef(null);
+  // clickable questions for users who are not sure what to ask
+  const [suggestions, setSuggestions] = useState([]);
+  const hasGreeted = useRef(false);
 
 useEffect(() => {
   bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-}, [messages, isTyping]);
+}, [messages, isTyping, suggestions]);
 
-  const sendMessage = async () => {
-    if (!input.trim()) return;
+// On first load, get Musashi's greeting and the first suggestions from the server
+useEffect(() => {
+  if (hasGreeted.current) return; // stops it running twice in development mode
+  hasGreeted.current = true;
+
+  fetch(`http://localhost:3001/api/start?sessionId=${sessionId.current}`)
+    .then((response) => response.json())
+    .then((data) => {
+      setMessages([{ sender: "bot", text: data.message }]);
+      setSuggestions(data.suggestions || []);
+    })
+    .catch(() => {
+      // server not running: leave the chat empty so the user can still type
+    });
+}, []);
+
+  // text is passed in when a suggestion is clicked, otherwise use what was typed
+  const sendMessage = async (clickedText) => {
+    const text = typeof clickedText === "string" ? clickedText : input;
+    if (!text.trim()) return;
 
 
     //adds the users message to chat, using the rest operator to copy existing messages
-    setMessages((prev) => [...prev, {sender:"user", text:input}]);
+    setMessages((prev) => [...prev, {sender:"user", text}]);
     //this clears the input box after sending
     setInput("");
+    // hide the old suggestions while waiting for the reply
+    setSuggestions([]);
 
     //send to backend through the API route /api/message which has an endpoint set up
     const response = await fetch(`http://localhost:3001/api/message`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ text: input }),
-        body: JSON.stringify({ text: input, sessionId: sessionId.current }),
+        body: JSON.stringify({ text, sessionId: sessionId.current }),
     });
 
     //Get the response data, await means it is an asynchornous operation
@@ -38,6 +60,7 @@ useEffect(() => {
     setIsTyping(false);
 
     setMessages((prev) => [...prev, { sender: "bot", text: data.message }]);
+    setSuggestions(data.suggestions || []);
     
     
     };
@@ -72,6 +95,16 @@ const handleKeyDown = (e) => {
 
     <div ref={bottomRef} />    
 </div>
+
+      {suggestions.length > 0 && !isTyping && (
+        <div className="suggestions">
+          {suggestions.map((s) => (
+            <button key={s} className="suggestion-button" onClick={() => sendMessage(s)}>
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="input-container">
         <input
