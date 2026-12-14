@@ -1,4 +1,5 @@
 import { useState, useRef,useEffect } from "react";
+import musashiPortrait from "./assets/musashi-cutout.webp";
 
 function App() {
   const [input, setInput] = useState("");
@@ -48,6 +49,7 @@ const handleKeyDown = (e) => {
 };
 
   return (
+    <>
     <div className="scroll">
       <div className="scroll-rod scroll-rod-top" aria-hidden="true" />
     <div className="chatbox">
@@ -86,6 +88,14 @@ const handleKeyDown = (e) => {
     </div>
       <div className="scroll-rod scroll-rod-bottom" aria-hidden="true" />
     </div>
+
+    {/* Musashi's self-portrait (background removed), standing beside the chat */}
+    <img
+      src={musashiPortrait}
+      alt="Self-portrait of Miyamoto Musashi holding two swords, painted around 1640"
+      className="musashi-portrait"
+    />
+    </>
   );
 };
 
