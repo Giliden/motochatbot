@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { responses, fallbacks, suggestions, greeting} from "./responses.js";
+import { responses, fallbacks, greeting, suggestions, revives } from "./responses.js";
 
 const app = express();
 app.use(cors());
@@ -53,6 +53,8 @@ const getReply = (text, session) => {
   if (i === -1) return pick(fallbacks);
 
   session.lastTopic = i;
+  // Topics marked "kill" (the duel) end the conversation for good
+  if (responses[i].kill) session.dead = true;
   const count = session.counts[i] || 0;
   session.counts[i] = count + 1;
   return chooseReply(responses[i], count);
@@ -101,8 +103,28 @@ app.post("/api/message", (req, res) => {
   console.log(text);
 
   const session = getSession(sessionId || "default");
+
+  // Already killed in a duel: the dead cannot talk
+  if (session.dead) return res.json({ message: "...", suggestions: [], dead: true });
+
   const message = getReply(text, session);
+
+  // This message started the duel: send the lines before the kill, the killing blow, and no suggestions
+  if (session.dead) {
+    const before = responses[session.lastTopic].before || [];
+    return res.json({ before, message, suggestions: [], dead: true });
+  }
+
   res.json({ message, suggestions: chooseSuggestions(session) });
+});
+
+// Brings a slain user back to life when they click the death screen.
+// Their conversation starts over, so Musashi forgets what they already asked.
+app.post("/api/revive", (req, res) => {
+  const id = req.body.sessionId || "default";
+  sessions[id] = { counts: {} };
+  const session = getSession(id);
+  res.json({ message: pick(revives), suggestions: chooseSuggestions(session) });
 });
 
 const PORT = 3001;

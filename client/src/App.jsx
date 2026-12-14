@@ -1,5 +1,6 @@
 import { useState, useRef,useEffect } from "react";
 import musashiPortrait from "./assets/musashi-cutout.webp";
+import BloodSplatter from "./BloodSplatter.jsx";
 
 function App() {
   const [input, setInput] = useState("");
@@ -10,6 +11,10 @@ function App() {
   // clickable questions for users who are not sure what to ask
   const [suggestions, setSuggestions] = useState([]);
   const hasGreeted = useRef(false);
+  // becomes true when Musashi kills the user in a duel, which locks the input box
+  const [isDead, setIsDead] = useState(false);
+  // true while Musashi is talking before the kill, so the user cannot type
+  const [isDueling, setIsDueling] = useState(false);
 
 useEffect(() => {
   bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -34,7 +39,7 @@ useEffect(() => {
   // text is passed in when a suggestion is clicked, otherwise use what was typed
   const sendMessage = async (clickedText) => {
     const text = typeof clickedText === "string" ? clickedText : input;
-    if (!text.trim()) return;
+    if (!text.trim() || isDead || isDueling) return;
 
 
     //adds the users message to chat, using the rest operator to copy existing messages
@@ -54,6 +59,18 @@ useEffect(() => {
     //Get the response data, await means it is an asynchornous operation
     const data = await response.json();
     
+    // a duel: Musashi says his lines one by one before the killing blow
+    if (data.dead && data.before) {
+      setIsDueling(true);
+      for (const line of data.before) {
+        setIsTyping(true);
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        setIsTyping(false);
+        setMessages((prev) => [...prev, { sender: "bot", text: line }]);
+        await new Promise((resolve) => setTimeout(resolve, 600)); // a short pause to read it
+      }
+    }
+
     // gives the bot the delay before sending a response
     setIsTyping(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -61,9 +78,26 @@ useEffect(() => {
 
     setMessages((prev) => [...prev, { sender: "bot", text: data.message }]);
     setSuggestions(data.suggestions || []);
-    
-    
+
+    // the server says the user lost the duel: lock the chat
+    if (data.dead) setIsDead(true);
+    setIsDueling(false);
     };
+
+  // clicking the death screen brings the user back to life
+  const revive = async () => {
+    const response = await fetch(`http://localhost:3001/api/revive`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId: sessionId.current }),
+    });
+    const data = await response.json();
+
+    setIsDead(false);
+    // the chat starts over: old messages are cleared, Musashi's revive line is the first message
+    setMessages([{ sender: "bot", text: data.message }]);
+    setSuggestions(data.suggestions || []);
+  };
     
 const handleKeyDown = (e) => {
     if (e.key ===  "Enter") {
@@ -109,13 +143,14 @@ const handleKeyDown = (e) => {
       <div className="input-container">
         <input
           type="text"
-          placeholder="Type a message..."
+          placeholder={isDead ? "The dead do not speak..." : "Type a message..."}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           className="input-box"
+          disabled={isDead || isDueling}
         />
-        <button onClick={sendMessage}>Send
+        <button onClick={sendMessage} disabled={isDead || isDueling}>Send
         </button>
       </div>
     </div>
@@ -128,6 +163,9 @@ const handleKeyDown = (e) => {
       alt="Self-portrait of Miyamoto Musashi holding two swords, painted around 1640"
       className="musashi-portrait"
     />
+
+    {/* blood across the screen when Musashi wins the duel */}
+    {isDead && <BloodSplatter onRevive={revive} />}
     </>
   );
 };
