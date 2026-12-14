@@ -32,6 +32,7 @@ export const responses = [
       "harima",
       "mimasaka",
       "miyamoto village",
+      "from",
     ],
     reply: [
       "I was born in 1584—the twelfth year of Tenshō—in Miyamoto village, though whether it belonged to Harima or Mimasaka province has long been debated. My father, Shinmen Munisai, was an accomplished swordsman and master of the jitte who trained me rigorously from childhood before we parted ways.",
