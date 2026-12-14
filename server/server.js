@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { responses, fallbacks } from "./responses.js";
+import { responses, fallbacks, greeting, suggestions } from "./responses.js";
 
 const app = express();
 app.use(cors());
@@ -35,30 +35,74 @@ const chooseReply = (item, count) => {
   );
 };
 
-const getReply = (text, session) => {
+// Finds which topic a message matches, or -1 if none do
+const findTopic = (text) => {
   const lower = text.toLowerCase();
 
   for (let i = 0; i < responses.length; i++) {
     for (const phrase of responses[i].phrases) {
       // \b makes it match whole words, so "hi" doesn't match "this"
-      if (new RegExp(`\\b${phrase}\\b`).test(lower)) {
-        const count = session.counts[i] || 0;
-        session.counts[i] = count + 1;
-        return chooseReply(responses[i], count);
-      }
+      if (new RegExp(`\\b${phrase}\\b`).test(lower)) return i;
     }
   }
-
-  return pick(fallbacks);
+  return -1;
 };
 
-// ---------- Route ----------
+const getReply = (text, session) => {
+  const i = findTopic(text);
+  if (i === -1) return pick(fallbacks);
+
+  session.lastTopic = i;
+  const count = session.counts[i] || 0;
+  session.counts[i] = count + 1;
+  return chooseReply(responses[i], count);
+};
+
+// ---------- Suggestions ----------
+// Work out once which topic each suggestion leads to
+const suggestionTopics = suggestions.map((text) => ({ text, topic: findTopic(text) }));
+
+// Warn the team if a suggestion would not match any topic
+suggestionTopics
+  .filter((s) => s.topic === -1)
+  .forEach((s) => console.warn(`Suggestion "${s.text}" does not match any topic in responses.js`));
+
+const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
+
+// Picks up to 3 suggestions, preferring topics this user has not asked about yet
+const chooseSuggestions = (session, howMany = 3) => {
+  const usable = suggestionTopics.filter(
+    (s) => s.topic !== -1 && s.topic !== session.lastTopic
+  );
+  const unasked = usable.filter((s) => !session.counts[s.topic]);
+  const pool = unasked.length >= 2 ? unasked : usable;
+
+  // one suggestion per topic, so the buttons never ask the same thing twice
+  const chosen = [];
+  const usedTopics = new Set();
+  for (const s of shuffle(pool)) {
+    if (usedTopics.has(s.topic)) continue;
+    usedTopics.add(s.topic);
+    chosen.push(s.text);
+    if (chosen.length === howMany) break;
+  }
+  return chosen;
+};
+
+// ---------- Routes ----------
+// Greeting and first suggestions, requested when the page loads
+app.get("/api/start", (req, res) => {
+  const session = getSession(req.query.sessionId || "default");
+  res.json({ message: greeting, suggestions: chooseSuggestions(session) });
+});
+
 app.post("/api/message", (req, res) => {
   const { text, sessionId } = req.body;
   console.log(text);
 
   const session = getSession(sessionId || "default");
-  res.json({ message: getReply(text, session) });
+  const message = getReply(text, session);
+  res.json({ message, suggestions: chooseSuggestions(session) });
 });
 
 const PORT = 3001;
