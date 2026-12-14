@@ -529,3 +529,20 @@ export const fallbacks = [
   "Say that another way, traveler. You may ask about my early life in Harima, the Battle of Sekigahara, my ink paintings, or my sixty-one undefeated duels.",
   "That is outside my Way of Strategy. What would you like to know about my life, weapons, or writings?",
 ];
+
+// Shown when the page first loads (from /api/start)
+export const greeting =
+  "Welcome, traveler. I am Miyamoto Musashi. Ask me about my duels, my swords, or the Way.";
+
+// Questions offered as buttons. Each one must contain a phrase from an entry
+// in `responses`, or the server will log a warning at startup.
+export const suggestions = [
+  "Tell me about Kojiro",
+  "What are your two swords?",
+  "What is the Way?",
+  "What is the Dokkodo?",
+  "Do you have any advice?",
+  "Tell me about your paintings",
+  "Did you ever lose a duel?",
+  "Tell me about the Book of Five Rings",
+];

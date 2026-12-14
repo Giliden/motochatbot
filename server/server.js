@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { responses, fallbacks, greeting, suggestions } from "./responses.js";
+import { responses, fallbacks, suggestions, greeting} from "./responses.js";
 
 const app = express();
 app.use(cors());
