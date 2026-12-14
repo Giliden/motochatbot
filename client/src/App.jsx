@@ -4,6 +4,7 @@ function App() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
   const[isTyping, setIsTyping] = useState(false);
+  const sessionId = useRef(crypto.randomUUID());
   const bottomRef = useRef(null);
 
 useEffect(() => {
@@ -24,6 +25,7 @@ useEffect(() => {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({ text: input }),
+        body: JSON.stringify({ text: input, sessionId: sessionId.current }),
     });
 
     //Get the response data, await means it is an asynchornous operation
@@ -49,7 +51,7 @@ const handleKeyDown = (e) => {
     <div className="scroll">
       <div className="scroll-rod scroll-rod-top" aria-hidden="true" />
     <div className="chatbox">
-      <h1>Miyamoto Musashi chatbot</h1>
+      <h1>Miyamoto Musashi's Dojo </h1>
       <div className="message-container">
     {messages.map((m, i) => (
     <div

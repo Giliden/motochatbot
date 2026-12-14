@@ -1,24 +1,67 @@
 import express from "express";
 import cors from "cors";
-import fs from "fs";
+import { responses, fallbacks } from "./responses.js";
 
 const app = express();
 app.use(cors());
-
 app.use(express.json());
 
-//this allows the bot to give a response to the users message
+// Picks a random item from a list
+const pick = (options) => options[Math.floor(Math.random() * options.length)];
 
+// ---------- Memory ----------
+// Stores each conversation's history, keyed by the id the client sends
+const sessions = {};
+
+const getSession = (id) => {
+  if (!sessions[id]) sessions[id] = { counts: {} };
+  return sessions[id];
+};
+
+// Picks the reply based on how many times this topic has come up
+const chooseReply = (item, count) => {
+  const replies = Array.isArray(item.reply) ? item.reply : [item.reply];
+
+  // First time uses reply[0], second time reply[1], and so on
+  if (count < replies.length) return replies[count];
+
+  // Used them all up: use the entry's own "repeat" lines, or a generic one
+  return pick(
+    item.repeat || [
+      "You ask me this again. My answer has not changed.",
+      "We have been over this, traveler. Ask me something new.",
+      "Again? Perhaps the lesson has not settled yet.",
+    ]
+  );
+};
+
+const getReply = (text, session) => {
+  const lower = text.toLowerCase();
+
+  for (let i = 0; i < responses.length; i++) {
+    for (const phrase of responses[i].phrases) {
+      // \b makes it match whole words, so "hi" doesn't match "this"
+      if (new RegExp(`\\b${phrase}\\b`).test(lower)) {
+        const count = session.counts[i] || 0;
+        session.counts[i] = count + 1;
+        return chooseReply(responses[i], count);
+      }
+    }
+  }
+
+  return pick(fallbacks);
+};
+
+// ---------- Route ----------
 app.post("/api/message", (req, res) => {
-    const { text } = req.body;
-    return res.json({
-        message: `Client types "${text}". This is the server's default response.`
-    });
+  const { text, sessionId } = req.body;
+  console.log(text);
+
+  const session = getSession(sessionId || "default");
+  res.json({ message: getReply(text, session) });
 });
 
-const PORT = 3001
-
-//This line just shows the server on the browser for now, keep track of the number
+const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Server listening on http://localhost:${PORT}`);
 });
