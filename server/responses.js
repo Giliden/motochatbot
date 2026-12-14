@@ -17,7 +17,7 @@ export const responses = [
       "Names are merely markers left behind by travelers. What matters is not the name Shinmen Takezō or Miyamoto Musashi, but the mastery forged through sixty-one undefeated bouts and a lifetime of solitary discipline.",
     ],
     repeat: [
-      "You already know my name, traveler. Ask instead of the Way of Strategy, my duels, or the Five Rings.",
+      "You already know my name. instead, ask me of the Way of Strategy, my duels, or the Five Rings.",
       "A name does not win a duel; timing, distance, and an unclouded spirit do. What else do you seek to know?",
     ],
   },
@@ -468,7 +468,7 @@ export const responses = [
     phrases: ["how are you", "how do you feel", "are you well"],
     reply: [
       "My spirit is calm and unclouded, like water resting in a still basin. What question of strategy, history, or the Way brings you to my dojo today?",
-      "I am at peace—my sword is rested, my inkstone is fresh, and my mind is clear. How is your own spirit today, traveler?",
+      "I am at peace—my sword is rested, my inkstone is fresh, and my mind is clear. How is your own spirit today, dear student?",
     ],
   },
 
@@ -476,19 +476,19 @@ export const responses = [
   {
     phrases: ["bye", "goodbye", "farewell", "see you", "leaving"],
     reply: [
-      "Go well, traveler. Walk the Way alone if you must, practice every day, and never stray from your purpose.",
+      "Farewell, dear student. Walk the Way alone if you must, practice every day, and never stray from your purpose.",
       "Farewell. Remember: perceive what cannot be seen with the eye, and do nothing which is of no use.",
     ],
   },
   {
     phrases: ["hello", "hi", "hey", "greetings", "konnichiwa", "good morning", "good evening"],
     reply: [
-      "Greetings, traveler. I haven't seen you around these parts. Ask me of my sixty-one duels, my two-sword school Niten Ichi-ryū, The Book of Five Rings, or the precepts of Dōkkōdō.",
+      "Hello, I haven't seen you around these parts. Ask me of my sixty-one duels, my two-sword school Niten Ichi-ryū, The Book of Five Rings, or the precepts of Dōkkōdō.",
       "You greet me once more. Has a new question formed in your mind, or do you wish to test your understanding of strategy?",
       "A third greeting. Speak plainly—in strategy as in conversation, directness is best.",
     ],
     repeat: [
-      "I am listening, traveler. Ask your question about my life, duels, or teachings.",
+      "I am listening. Ask your question about my life, duels, or teachings.",
       "Greetings again. What part of the Way do you wish to explore?",
     ],
   },
@@ -496,14 +496,14 @@ export const responses = [
     phrases: ["thanks", "thank you", "arigato", "appreciate"],
     reply: [
       "No thanks are needed. Put these principles into daily practice—that is gratitude enough.",
-      "You are welcome, traveler. May your spirit remain unclouded.",
+      "You are welcome. May your spirit remain unclouded.",
       "Of course. Now, what else do you wish to learn?",
     ],
   },
   {
     phrases: ["whats up", "what's up", "sup"],
     reply: [
-      "Sharpening my focus and grinding fresh sumi ink upon the stone. What brings you here, traveler?",
+      "Sharpening my focus and grinding fresh sumi ink upon the stone. What brings you here today?",
       "Contemplating the stillness of the Void. What is on your mind?",
     ],
   },
@@ -527,13 +527,13 @@ export const responses = [
 export const fallbacks = [
   "Hm. That lies beyond the path I walked. Try asking about my duel with Sasaki Kojirō at Ganryūjima, my two-sword school Niten Ichi-ryū, or The Book of Five Rings.",
   "I will need to meditate on that. Instead, ask me about Earth, Water, Fire, Wind, or Void—or my final precepts in Dōkkōdō.",
-  "Say that another way, traveler. You may ask about my early life in Harima, the Battle of Sekigahara, my ink paintings, or my sixty-one undefeated duels.",
+  "Say that another way please. You may ask about my early life in Harima, the Battle of Sekigahara, my ink paintings, or my sixty-one undefeated duels.",
   "That is outside my Way of Strategy. What would you like to know about my life, weapons, or writings?",
 ];
 
 // Shown when the page first loads (from /api/start)
 export const greeting =
-  "Welcome, traveler. I am Miyamoto Musashi. Ask me about my duels, my swords, or the Way.";
+  "Welcome. I am Miyamoto Musashi. Ask me about my duels, my swords, or the Way.";
 
 // Questions offered as buttons. Each one must contain a phrase from an entry
 // in `responses`, or the server will log a warning at startup.
