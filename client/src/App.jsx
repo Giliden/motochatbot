@@ -51,7 +51,7 @@ const handleKeyDown = (e) => {
     <div className="scroll">
       <div className="scroll-rod scroll-rod-top" aria-hidden="true" />
     <div className="chatbox">
-      <h1>Miyamoto Musashi's Dojo </h1>
+      <h1>Ronin's Path </h1>
       <div className="message-container">
     {messages.map((m, i) => (
     <div
