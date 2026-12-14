@@ -104,6 +104,22 @@ export const responses = [
     ],
   },
 
+  // ----- the duel: Musashi kills the user and the chat ends -----
+  // "kill: true" tells server.js to end the conversation after this reply
+  {
+    phrases: ["duel me", "fight me", "challenge you", "i challenge", "lets duel", "let's duel", "draw your sword", "draw your blade"],
+    kill: true,
+    // said one after another before the killing blow
+    before: [
+      "A duel? You do not know what you ask.",
+      "Very well. Stand, and take your stance.",
+      "Your feet are wrong. Your grip is too tight. Your eyes are on my sword, not on me.",
+    ],
+    reply: [
+      "Too slow. You blink, and my blade is already back in its sheath. You lost before you drew.",
+    ],
+  },
+
   // ----- goodbyes, greetings and small talk (checked last) -----
   {
     phrases: ["bye", "goodbye", "farewell"],
@@ -154,6 +170,13 @@ export const fallbacks = [
   "Say that another way, traveler.",
 ];
 
+// What Musashi says when a slain user clicks to come back to life
+export const revives = [
+  "You wake on the dojo floor. I struck with the back of the blade. Next time, it will not be the back.",
+  "Breathe, traveler. You have lost one duel and gained one lesson. Shall we talk instead?",
+  "Get up. Losing is not shameful. Learning nothing from it is.",
+];
+
 // ----- Greeting and clickable suggestions -----
 
 // What Musashi says when the page first loads
@@ -183,4 +206,5 @@ export const suggestions = [
   "Did you have a family?",
   "Why did you move to Kumamoto?",
   "How did you face death?",
+  "I challenge you to a duel!",
 ];
