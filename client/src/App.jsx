@@ -46,23 +46,23 @@ const handleKeyDown = (e) => {
 };
 
   return (
-    // Anees - added a "scroll" wrapper around the chatbox: two wooden rods with the paper (chatbox) between them.
-    // Anees - the unrolling animation lives in index.css (.scroll, .scroll-rod, .chatbox).
     <div className="scroll">
-      {/* Anees - top wooden rod (decoration only, so screen readers skip it) */}
       <div className="scroll-rod scroll-rod-top" aria-hidden="true" />
     <div className="chatbox">
       <h1>Miyamoto Musashi chatbot</h1>
       <div className="message-container">
     {messages.map((m, i) => (
-    <div key={i}>
-        <strong>{m.sender === "user" ? "You" : "Bot"}:</strong> {m.text}
+    <div
+      key={i}
+      className={m.sender === "user" ? "message message-user" : "message message-musashi"}
+    >
+        <strong>{m.sender === "user" ? "You" : "Musashi"}:</strong> {m.text}
     </div>
     ))}
 
     {isTyping && (
-  <div>
-    <em>Bot is typing...</em>
+  <div className="message message-musashi">
+    <em>Musashi is typing...</em>
   </div>
     )}
 
@@ -82,9 +82,7 @@ const handleKeyDown = (e) => {
         </button>
       </div>
     </div>
-      {/* Anees - bottom wooden rod, it rolls down as the scroll opens */}
       <div className="scroll-rod scroll-rod-bottom" aria-hidden="true" />
-    {/* Anees - end of the scroll wrapper */}
     </div>
   );
 };
