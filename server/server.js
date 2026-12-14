@@ -29,7 +29,7 @@ const chooseReply = (item, count) => {
   return pick(
     item.repeat || [
       "You ask me this again. My answer has not changed.",
-      "We have been over this, traveler. Ask me something new.",
+      "We have been over this. Please Ask me something new.",
       "Again? Perhaps the lesson has not settled yet.",
     ]
   );
