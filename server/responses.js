@@ -539,7 +539,7 @@ export const greeting =
 // in `responses`, or the server will log a warning at startup.
 export const suggestions = [
   "Tell me about Kojiro",
-  "What are your two swords?",
+  "What is your two sword style?",
   "What is the Way?",
   "What is the Dokkodo?",
   "Do you have any advice?",
