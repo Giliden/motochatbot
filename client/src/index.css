@@ -648,3 +648,173 @@ code {
     opacity: 1;
   }
 }
+
+/* ---------- Duel: shown when Musashi kills the user ---------- */
+
+.death-banner {
+  align-self: center;
+  margin-top: 10px;
+  font-family: 'Yuji Syuku', serif;  /* same brush font as the title */
+  font-size: 2em;
+  color: #8b0000;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: death-in 1.2s ease-out;
+}
+
+.death-banner small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.4em;
+  color: #3b210c;
+}
+
+/* the locked input box and button look greyed out */
+.input-container input:disabled,
+.input-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes death-in {
+  from { opacity: 0; transform: scale(1.4); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death-banner { animation: none; }
+}
+
+/* ---------- Duel: blood splatter across the screen ---------- */
+
+/* the death message sits in the middle of the screen, on top of the blood */
+.blood-overlay .death-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 16px 40px;
+  font-size: 3em;
+  white-space: nowrap;
+  line-height: 1.2;
+  color: #f4e9d0;
+  background: rgba(20, 0, 0, 0.75);
+  border-radius: 6px;
+  text-shadow: 0 2px 6px #000;
+  opacity: 0;
+  animation: death-banner-in 1.2s ease-out 1.4s forwards;
+}
+
+/* like death-in, but keeps the banner centred while it grows in */
+@keyframes death-banner-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.blood-overlay .death-banner small {
+  margin-top: 10px;
+  line-height: 1.3;
+  color: #e0c9a0;
+}
+
+.blood-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;            /* above the scroll and the portrait */
+  pointer-events: none;   /* the page underneath still scrolls */
+}
+
+/* once the death has played out, the whole screen can be clicked to come back */
+.blood-overlay.can-revive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.blood-overlay svg {
+  display: block;
+  fill: #7a0000;
+  filter: drop-shadow(0 2px 2px rgba(40, 0, 0, 0.5));
+}
+
+/* quick red flash at the moment of the strike */
+.blood-flash {
+  position: absolute;
+  inset: 0;
+  background: #b00000;
+  opacity: 0;
+  animation: blood-flash 0.6s ease-out;
+}
+
+/* the sword cut sweeps across the screen, then fades away */
+.sword-slash {
+  stroke: #fff6e0;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 8px #ff3030);
+  animation: sword-slash 0.9s ease-out forwards;
+}
+
+/* droplets fly out from the centre of their splat */
+.blood-droplet {
+  opacity: 0;
+  animation: blood-fly 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+/* the scroll jolts when the blow lands */
+.screen-shake {
+  animation: screen-shake 0.45s ease-out;
+}
+
+/* each splat bursts out from nothing */
+.blood-splat {
+  transform: scale(0);
+  animation: blood-burst 0.35s ease-out forwards;
+}
+
+/* drips slowly run down after the splat lands */
+.blood-drip {
+  transform: scaleY(0);
+  animation-name: blood-drip;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes blood-flash {
+  from { opacity: 0.6; }
+  to   { opacity: 0; }
+}
+
+@keyframes sword-slash {
+  0%   { stroke-dashoffset: 1; opacity: 1; }
+  35%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes blood-fly {
+  from { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes screen-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-12px, 6px); }
+  40% { transform: translate(10px, -8px); }
+  60% { transform: translate(-6px, 4px); }
+  80% { transform: translate(3px, -2px); }
+}
+
+@keyframes blood-burst {
+  from { transform: scale(0); }
+  70%  { transform: scale(1.1); }
+  to   { transform: scale(1); }
+}
+
+@keyframes blood-drip {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* The death animation always plays, even when Windows has "Animation effects" turned off,
+   because it is the whole point of the duel. */

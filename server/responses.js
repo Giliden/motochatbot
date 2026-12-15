@@ -17,7 +17,7 @@ export const responses = [
       "Names are merely markers left behind by travelers. What matters is not the name Shinmen Takezō or Miyamoto Musashi, but the mastery forged through sixty-one undefeated bouts and a lifetime of solitary discipline.",
     ],
     repeat: [
-      "You already know my name, traveler. Ask instead of the Way of Strategy, my duels, or the Five Rings.",
+      "You already know my name. instead, ask me of the Way of Strategy, my duels, or the Five Rings.",
       "A name does not win a duel; timing, distance, and an unclouded spirit do. What else do you seek to know?",
     ],
   },
@@ -468,27 +468,43 @@ export const responses = [
     phrases: ["how are you", "how do you feel", "are you well"],
     reply: [
       "My spirit is calm and unclouded, like water resting in a still basin. What question of strategy, history, or the Way brings you to my dojo today?",
-      "I am at peace—my sword is rested, my inkstone is fresh, and my mind is clear. How is your own spirit today, traveler?",
+      "I am at peace—my sword is rested, my inkstone is fresh, and my mind is clear. How is your own spirit today, dear student?",
     ],
   },
 
-  // ----- Goodbyes, Greetings and Small Talk (checked last) -----
+  // ----- the duel: Musashi kills the user and the chat ends -----
+  // "kill: true" tells server.js to end the conversation after this reply
+  {
+    phrases: ["duel me", "fight me", "challenge you", "i challenge", "lets duel", "let's duel", "draw your sword", "draw your blade"],
+    kill: true,
+    // said one after another before the killing blow
+    before: [
+      "A duel? You do not know what you ask.",
+      "Very well. Stand, and take your stance.",
+      "Your feet are wrong. Your grip is too tight. Your eyes are on my sword, not on me.",
+    ],
+    reply: [
+      "Too slow. You blink, and my blade is already back in its sheath. You lost before you drew.",
+    ],
+  },
+
+  // ----- goodbyes, greetings and small talk (checked last) -----
   {
     phrases: ["bye", "goodbye", "farewell", "see you", "leaving"],
     reply: [
-      "Go well, traveler. Walk the Way alone if you must, practice every day, and never stray from your purpose.",
+      "Farewell, dear student. Walk the Way alone if you must, practice every day, and never stray from your purpose.",
       "Farewell. Remember: perceive what cannot be seen with the eye, and do nothing which is of no use.",
     ],
   },
   {
     phrases: ["hello", "hi", "hey", "greetings", "konnichiwa", "good morning", "good evening"],
     reply: [
-      "Greetings, traveler. I haven't seen you around these parts. Ask me of my sixty-one duels, my two-sword school Niten Ichi-ryū, The Book of Five Rings, or the precepts of Dōkkōdō.",
+      "Hello, I haven't seen you around these parts. Ask me of my sixty-one duels, my two-sword school Niten Ichi-ryū, The Book of Five Rings, or the precepts of Dōkkōdō.",
       "You greet me once more. Has a new question formed in your mind, or do you wish to test your understanding of strategy?",
       "A third greeting. Speak plainly—in strategy as in conversation, directness is best.",
     ],
     repeat: [
-      "I am listening, traveler. Ask your question about my life, duels, or teachings.",
+      "I am listening. Ask your question about my life, duels, or teachings.",
       "Greetings again. What part of the Way do you wish to explore?",
     ],
   },
@@ -496,14 +512,14 @@ export const responses = [
     phrases: ["thanks", "thank you", "arigato", "appreciate"],
     reply: [
       "No thanks are needed. Put these principles into daily practice—that is gratitude enough.",
-      "You are welcome, traveler. May your spirit remain unclouded.",
+      "You are welcome. May your spirit remain unclouded.",
       "Of course. Now, what else do you wish to learn?",
     ],
   },
   {
     phrases: ["whats up", "what's up", "sup"],
     reply: [
-      "Sharpening my focus and grinding fresh sumi ink upon the stone. What brings you here, traveler?",
+      "Sharpening my focus and grinding fresh sumi ink upon the stone. What brings you here today?",
       "Contemplating the stillness of the Void. What is on your mind?",
     ],
   },
@@ -531,9 +547,18 @@ export const fallbacks = [
   "That is outside my Way of Strategy. What would you like to know about my life, weapons, or writings?",
 ];
 
-// Shown when the page first loads (from /api/start)
+// What Musashi says when a slain user clicks to come back to life
+export const revives = [
+  "You wake on the dojo floor. I struck with the back of the blade. Next time, it will not be the back.",
+  "Breathe, traveler. You have lost one duel and gained one lesson. Shall we talk instead?",
+  "Get up. Losing is not shameful. Learning nothing from it is.",
+];
+
+// ----- Greeting and clickable suggestions -----
+
+// What Musashi says when the page first loads
 export const greeting =
-  "Welcome, traveler. I am Miyamoto Musashi. Ask me about my duels, my swords, or the Way.";
+  "Welcome. I am Miyamoto Musashi. Ask me about my duels, my swords, or the Way.";
 
 // Questions offered as buttons. Each one must contain a phrase from an entry
 // in `responses`, or the server will log a warning at startup.
@@ -542,8 +567,17 @@ export const suggestions = [
   "What is your two sword style?",
   "What is the Way?",
   "What is the Dokkodo?",
-  "Do you have any advice?",
-  "Tell me about your paintings",
-  "Did you ever lose a duel?",
-  "Tell me about the Book of Five Rings",
+  "What were your last words?",
+  "What is the way of the warrior?",
+  "How many duels did you fight?",
+  "Did you ever lose?",
+  "What is the Book of the Void?",
+  "Why should I be like water?",
+  "Did you paint?",
+  "Do you have any advice for me?",
+  "How can I improve?",
+  "Did you have a family?",
+  "Why did you move to Kumamoto?",
+  "How did you face death?",
+  "I challenge you to a duel!",
 ];

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import musashiPortrait from "./assets/musashi-cutout.webp";
+import BloodSplatter from "./BloodSplatter.jsx";
 
 function App() {
   const [input, setInput] = useState("");
@@ -13,6 +14,10 @@ function App() {
   const bottomRef = useRef(null);
   const [suggestions, setSuggestions] = useState([]);
   const hasGreeted = useRef(false);
+  // becomes true when Musashi kills the user in a duel, which locks the input box
+  const [isDead, setIsDead] = useState(false);
+  // true while Musashi is talking before the kill, so the user cannot type
+  const [isDueling, setIsDueling] = useState(false);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -88,7 +93,6 @@ function App() {
     });
 
     const data = await response.json();
-
     setIsTyping(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setIsTyping(false);
