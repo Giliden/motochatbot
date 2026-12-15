@@ -117,6 +117,15 @@ app.post("/api/message", (req, res) => {
 
   res.json({ message, suggestions: chooseSuggestions(session) });
 });
+// Brings a slain user back to life when they click the death screen.
+// Their conversation starts over, so Musashi forgets what they already asked.
+app.post("/api/revive", (req, res) => {
+  const id = req.body.sessionId || "default";
+  sessions[id] = { counts: {} };
+  const session = getSession(id);
+  res.json({ message: pick(revives), suggestions: chooseSuggestions(session) });
+});
+
 app.post("/api/reset", (req, res) => {
   const { sessionId } = req.body;
   if (sessionId && sessions[sessionId]) {

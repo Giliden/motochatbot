@@ -67,6 +67,8 @@ function App() {
     setSuggestions([]);
     setInput("");
     setIsTyping(false);
+    setIsDead(false);
+    setIsDueling(false);
     sessionId.current = crypto.randomUUID();
 
     // 3. Unroll the fresh scroll back down
@@ -80,7 +82,7 @@ function App() {
 
   const sendMessage = async (clickedText) => {
     const text = typeof clickedText === "string" ? clickedText : input;
-    if (!text.trim() || isResetting) return;
+    if (!text.trim() || isResetting || isDead || isDueling) return;
 
     setMessages((prev) => [...prev, { sender: "user", text }]);
     setInput("");
@@ -93,12 +95,50 @@ function App() {
     });
 
     const data = await response.json();
+
+    // a duel: Musashi says his lines one by one before the killing blow
+    if (data.dead && data.before) {
+      setIsDueling(true);
+      for (const line of data.before) {
+        setIsTyping(true);
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        setIsTyping(false);
+        setMessages((prev) => [...prev, { sender: "bot", text: line }]);
+        await new Promise((resolve) => setTimeout(resolve, 600)); // a short pause to read it
+      }
+    }
+
     setIsTyping(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setIsTyping(false);
 
     setMessages((prev) => [...prev, { sender: "bot", text: data.message }]);
     setSuggestions(data.suggestions || []);
+
+    // the server says the user lost the duel: lock the chat and show the death screen
+    if (data.dead) setIsDead(true);
+    setIsDueling(false);
+  };
+
+  // clicking the death screen brings the user back to life
+  const revive = async () => {
+    try {
+      const response = await fetch(`http://localhost:3001/api/revive`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: sessionId.current }),
+      });
+      const data = await response.json();
+
+      setIsDead(false);
+      // the chat starts over: old messages are cleared, Musashi's revive line is the first message
+      setMessages([{ sender: "bot", text: data.message }]);
+      setSuggestions(data.suggestions || []);
+    } catch {
+      // server could not be reached: start a fresh scroll instead so the user is never stuck
+      setIsDead(false);
+      handleRestartChat();
+    }
   };
 
   const handleKeyDown = (e) => {
@@ -210,14 +250,14 @@ function App() {
             <input
               type="text"
               aria-label="Type a message to Miyamoto Musashi"
-              placeholder="Type a message..."
+              placeholder={isDead ? "The dead do not speak..." : "Type a message..."}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              disabled={isResetting}
+              disabled={isResetting || isDead || isDueling}
               className="input-box"
             />
-            <button onClick={() => sendMessage()} disabled={isResetting}>
+            <button onClick={() => sendMessage()} disabled={isResetting || isDead || isDueling}>
               Send
             </button>
           </div>
@@ -232,8 +272,11 @@ function App() {
         alt="Self-portrait of Miyamoto Musashi holding two swords, painted around 1640"
         className="musashi-portrait"
       />
+
+      {/* blood across the screen when Musashi wins the duel */}
+      {isDead && <BloodSplatter onRevive={revive} />}
     </>
   );
 }
 
-export default App;
+export default App;
